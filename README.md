@@ -36,7 +36,7 @@ docs/
 │       ├── use-case.drawio               # #4
 │       ├── system-sequence.drawio        # #5
 │       ├── conceptual-architecture.drawio # #6
-│       └── ai-orchestration.drawio       # (예정) #7
+│       └── ai-orchestration.drawio       # #7
 ├── 02-elaboration/
 ├── 03-construction/
 ├── 04-transition/

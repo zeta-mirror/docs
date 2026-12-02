@@ -41,9 +41,9 @@ docs, chrome-extension 두 저장소에 공통으로 적용한다.
 | Agent | Project 필드 (Multi-select) | Claude Code / Codex / Human / Antigravity |
 | Status | Project 필드 | Todo → In Progress → In Review → Done |
 
-## Git Worktree (잠정)
+## Git Worktree
 
-병렬 작업 시 에이전트마다 별도 worktree를 쓴다. 경로와 동시 수정 금지 영역은 #7(AI Agent Orchestration 설계)에서 확정한다. 확정 전에는 아래를 따른다.
+병렬 작업 시 에이전트마다 별도 worktree를 쓴다. 경로는 `~/Desktop/zeta/<저장소>-wt/<브랜치명>`이며, 리뷰용 worktree와 동시 수정 금지 파일 규칙은 [agent-collaboration.md 4장](agent-collaboration.md#4-git-worktree)을 따른다.
 
 ```bash
 git worktree add ../<저장소>-wt/<브랜치명> -b <브랜치명> origin/main

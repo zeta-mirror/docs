@@ -20,8 +20,10 @@ ZETA MIRROR(제타 대화 기반 플레이 성향 분석 + 미러링 대화 크�
 
 ## 시작 · 종료
 
-- 시작: 담당 Issue 확인 → Shared Memory `zeta-mirror` 검색 → Project Status `In Progress`
-- 종료: PR 템플릿 작성 → Status `In Review` → Shared Memory에 한 줄 인계
+- 역할: Claude Code는 `area:frontend`·설계 문서 구현과 Codex PR 리뷰, Codex는 `area:core`·테스트 구현과 Claude Code PR 리뷰. 자세한 규칙은 `conventions/agent-collaboration.md`.
+- 시작: 담당 Issue와 선행 Issue 확인 → Shared Memory `zeta-mirror` 검색(`[lock]`, `[blocked]`, `[handoff]`) → Project Status `In Progress` → 자기 worktree 생성 → `[start]` 기록
+- 종료: `trail check` → PR 템플릿 작성 → Status `In Review` → Shared Memory `[handoff]` 기록
+- 리뷰: 리뷰용 worktree에서 PR을 받아 빌드·테스트를 직접 실행하고, 코멘트 첫 줄에 `[Codex review]` 또는 `[Claude Code review]`를 적는다.
 
 <!-- trail:start -->
 ## Trail — repo context graph

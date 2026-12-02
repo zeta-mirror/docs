@@ -86,9 +86,9 @@ Notion 설계안의 기술 후보: Side Panel UI는 React / TypeScript, 확장 �
 
 | # | 항목 | 영향 |
 | --- | --- | --- |
-| Q1 | LLM 제공자와 모델 | 입력 한도, 비용, 응답 형식 검사 방식 |
-| Q2 | My Avatar 형태 (텍스트 프로필만 / 이미지 생성 포함) | 이미지 생성 시 비용·시간 증가, 별도 API 필요 가능성 |
+| Q1 | ~~LLM 제공자와 모델~~ → Claude `claude-opus-5-5` ([LLM 결정](../02-elaboration/llm-decision.md)) | 해결 |
+| Q2 | ~~My Avatar 형태~~ → 텍스트 프로필 ([LLM 결정](../02-elaboration/llm-decision.md)) | 해결 |
 | Q3 | ~~제타 화면에서 두 모드의 채팅을 읽을 수 있는지~~ → 일반 채팅 가능, 비주얼 노벨 부분 가능. 담기 방식으로 결정 ([PoC](../02-elaboration/chat-reader-poc.md)) | 해결 |
-| Q4 | 선택 가능한 채팅 분량 상한 | Q1의 입력 한도에 따라 결정 |
+| Q4 | ~~채팅 분량 상한~~ → 60,000자 잠정, 실측 후 조정 ([LLM 결정](../02-elaboration/llm-decision.md)) | 잠정 |
 | Q5 | 저장소 세부 (어떤 데이터를 어떤 브라우저 저장소에 둘지, API 키 보관 방식) | Local Storage 구현 |
 | Q6 | 이용약관: 명시적 금지 없음, 자동화·제3자 콘텐츠 조항 위험 → 수동 수집과 전송 최소화로 대응 ([PoC](../02-elaboration/chat-reader-poc.md) 3장) | 위험 수용 |

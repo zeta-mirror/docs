@@ -22,7 +22,7 @@
 | UC-02 | My Avatar 편집하기 | Must | Fully-dressed |
 | UC-03 | Mirror Chat 하기 | Must | Fully-dressed |
 | UC-04 | 저장 데이터 조회·삭제하기 | Must | Casual |
-| UC-05 | My House 꾸미기 | Could | Brief |
+| UC-05 | My House 꾸미기 | Should | Casual |
 | UC-06 | API 키 설정하기 | Must | Casual |
 | UC-I1 | 채팅 가져오기 | Must (UC-01에 포함) | Casual |
 | UC-I2 | 외부 전송 동의 확인 | Must (UC-01, UC-03에 포함) | Casual |
@@ -40,7 +40,7 @@
 | Mirror Chat | UC-03 |
 | 저장 데이터 조회·삭제 | UC-04 |
 | 오류 안내 | UC-01·UC-03 Extensions, UC-I1 |
-| My House / Memory (Could) | UC-05 |
+| My House / Memory (Should) | UC-05 |
 | API 키 설정 (#6 결정 D1으로 추가) | UC-06 |
 | Reverse Mirror (Won't) | 해당 없음 |
 
@@ -201,9 +201,13 @@
 
 사용자가 설정 화면에서 자신의 LLM API 키를 입력한다. 시스템은 키를 사용자 브라우저에만 저장하고, 화면에는 일부만 가려서 보여준다. 사용자는 키를 바꾸거나 지울 수 있다. 키가 없으면 UC-01과 UC-03은 시작 전에 이 화면으로 안내한다. 키의 형식 검사와 연결 확인 방법은 LLM 제공자가 정해진 뒤 Elaboration에서 정한다.
 
-### UC-05 My House 꾸미기 (Brief, Could)
+### UC-05 My House 꾸미기 (Casual, Should)
 
-Must 기능이 모두 끝난 뒤 시간이 남으면 구현한다. 사용자가 채팅 속 추억을 아이템으로 바꿔 자신의 공간을 꾸민다. 세부 흐름은 구현이 결정될 때 작성한다.
+ZBTI 분석(UC-01)이 끝나면 시스템은 분석 응답에 함께 받은 **추억 아이템** 3~6개를 저장하고, 3×3 방의 빈 칸에 차례로 놓아 둔다. 가운데 칸은 내 아바타 그림으로 고정된다.
+사용자는 My House 탭에서 칸을 고르고 아이템을 놓거나 빼서 방을 꾸민다. 아이템을 누르면 이름, 한 줄 설명, 그 장면의 인용을 볼 수 있다. 바꾼 배치는 바로 저장되어 패널을 다시 열어도 유지된다.
+- 분석 결과가 없으면 "먼저 ZBTI 분석을 받아 주세요"로 안내한다.
+- 새로 분석하면 아이템과 배치가 새 결과로 바뀐다.
+- 추억 아이템은 기존 분석 요청에서 함께 만들어지므로 **외부 전송이 늘지 않는다.**
 
 ### UC-I1 채팅 가져오기 (Casual, UC-01에 포함)
 

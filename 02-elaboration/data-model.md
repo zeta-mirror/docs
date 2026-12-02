@@ -91,12 +91,15 @@ MVP는 분석 결과, 아바타, Mirror Chat을 **최신 1개씩** 유지한다.
 | `apiKey` | string? | 사용자 키. UI에는 앞 4자리만 보여주는 `SettingsView.maskedKey`로만 나간다 |
 | `consent` | `{ provider, givenAt } \| null` | 동의 기록. 제공자가 바뀌면 다시 동의를 받는다 |
 
-### 2.7 HouseState / MemoryItem (My House, docs#31)
+### 2.7 HouseState / MemoryItem (My House, docs#31 · ext#35)
 
-`HouseState = { items: MemoryItem[]; slots: (string | null)[]; updatedAt }`
+`HouseState = { theme, recommended, themeReason, items: MemoryItem[], objects: PlacedObject[], avatar: { x, y }, updatedAt }`
 
-- `slots`는 3×3 방의 9칸이며, 각 칸에 놓인 아이템 `id` 또는 빈 칸(`null`)이다. 가운데 칸(인덱스 4)은 아바타 자리라 항상 `null`이다.
-- 새로 분석하면 `items`를 교체하고, 아이템을 가운데를 뺀 빈 칸에 차례로 놓는다.
+- 방은 가로 8 × 세로 6 타일이다. 위 2줄은 벽, 아래 4줄은 바닥이다 (`ROOM`).
+- `recommended`·`themeReason`은 분석 때 AI가 고른 방 테마(`bar`·`cafe`·`library`·`bedroom`·`studio`·`garden`)와 이유다. `theme`은 지금 꾸민 테마다. 새로 분석하면 추천 테마의 기본 배치로 다시 꾸민다.
+- `PlacedObject = { id, kind: 'furniture' | 'memory', ref, x, y }`. 가구는 `ref`가 가구 종류, 추억 소품은 `MemoryItem.id`다. `x, y`는 왼쪽 위 타일이다.
+- 배치 규칙: 벽 장식은 벽 줄에만, 가구는 바닥 줄에만 놓는다. 러그를 빼면 서로 겹칠 수 없다. 캐릭터는 빈 바닥 타일 하나에 선다. 최대 40개이며, 추억 소품은 한 번씩만 놓는다. 추억 소품은 벽에 걸면 액자, 바닥에 두면 받침대로 그린다.
+- 1.1.0의 3×3 방(`slots`)이 저장돼 있으면, 같은 추억 소품으로 서재 기본 배치를 만들어 바꾼다.
 
 | MemoryItem 필드 | 타입 | 제한 | 설명 |
 | --- | --- | --- | --- |
@@ -145,7 +148,7 @@ ZBTI는 심리 진단이 아니라 **제타에서 이야기를 만들어 가는 
 | `roomId`, iframe 주소, 제타 계정 정보 | 아니오 | |
 | 아바타 프로필 (Mirror Chat) | 예 | 전문 |
 | Mirror Chat 기록 | 예 | 최근 20턴 |
-| 추억 아이템 | 추가 전송 없음 | 기존 분석 요청의 응답에 함께 받는다 |
+| 추억 아이템, 방 테마 | 추가 전송 없음 | 기존 분석 요청의 응답에 함께 받는다 |
 
 - 근거(`evidence.quote`)는 사용자 메시지에서만 인용한다.
 - `analysis/preview`는 보낼 채팅 수, 글자 수, 위 규칙 요약, 제공자 이름을 보여준다 (UC-I2).

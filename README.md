@@ -38,6 +38,7 @@ docs/
 │       ├── conceptual-architecture.drawio # #6
 │       └── ai-orchestration.drawio       # #7
 ├── 02-elaboration/
+│   └── chat-reader-poc.md            # chrome-extension#3
 ├── 03-construction/
 ├── 04-transition/
 └── conventions/

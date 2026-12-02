@@ -11,7 +11,15 @@ Claude Code와 Codex가 ZETA MIRROR 저장소(docs, chrome-extension)에서 함�
 | 날짜 | 투입 | 비고 |
 | --- | --- | --- |
 | 12/02 | Claude Code | 환경 초기화, Inception 산출물 작성. Codex는 사용량 제한으로 미투입 |
-| 12/03 ~ | Claude Code + Codex | Issue 선행 관계 기준 병렬 작업, 교차 리뷰 |
+| 12/03 ~ 12/04 | Claude Code | Codex 사용 불가 (사용량 제한, 12/05부터 가능). Claude Code가 frontend·core를 모두 구현하고 Human이 리뷰한다 |
+| 12/05 ~ | Claude Code + Codex | Codex가 12/03~04에 병합된 core PR과 Inception 산출물(#8)을 사후 교차 리뷰하고, 이후 작업은 3장 할당을 따른다 |
+
+### Codex 미투입 기간의 규칙 (12/03 ~ 12/04)
+
+- 3장의 할당과 달리 Claude Code가 `area:core`와 공통 메시지 계약도 작성한다.
+- 리뷰는 Human이 한다. 이 기간의 PR은 `AI Agent Contribution`에 "Codex 사후 리뷰 대상"으로 표시한다.
+- 12/05 Codex 투입 후 표시된 PR을 리뷰하고, 발견 사항은 새 Issue로 등록한다.
+- 이 기간의 작업은 교차 리뷰를 거쳤다고 기록하지 않는다.
 
 ## 2. 역할
 

@@ -28,13 +28,14 @@ docs/
 ├── README.md
 ├── AGENTS.md                         # 에이전트 공통 진입점 (Claude Code · Codex)
 ├── 01-inception/
-│   ├── business-modeling.md          # (예정) #2
-│   ├── vision-and-scope.md           # (예정) #3
-│   ├── use-case-specification.md     # (예정) #4, #5
+│   ├── business-modeling.md          # #2
+│   ├── vision-and-scope.md           # #3
+│   ├── use-case-specification.md     # #4, #5
+│   ├── conceptual-architecture.md    # #6
 │   └── diagrams/
-│       ├── use-case.drawio               # (예정) #4
-│       ├── system-sequence.drawio        # (예정) #5
-│       ├── conceptual-architecture.drawio # (예정) #6
+│       ├── use-case.drawio               # #4
+│       ├── system-sequence.drawio        # #5
+│       ├── conceptual-architecture.drawio # #6
 │       └── ai-orchestration.drawio       # (예정) #7
 ├── 02-elaboration/
 ├── 03-construction/

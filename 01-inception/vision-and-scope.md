@@ -56,6 +56,7 @@ ZETA MIRROR는 제타에서 캐릭터와 나눈 대화를 골라 **나의 플레
 | Must | Mirror Chat | 시작 버튼을 누르면 편집한 아바타와 대화 | Notion High |
 | Must | 저장 데이터 조회·삭제 | 분석 결과, 아바타, 대화 기록을 확인하고 지움 | Notion MVP 성공 기준 |
 | Must | 오류 안내 | 채팅 가져오기 실패, AI 응답 오류 등을 사용자에게 안내 | Notion MVP 성공 기준 |
+| Must | API 키 설정 | 사용자가 자신의 LLM API 키를 입력. 키는 브라우저에만 저장 | 개발자 결정 (#6 D1) |
 | Could | My House / Memory | 대화 속 추억을 아이템으로 바꿔 공간 꾸미기. Must 완료 후 시간이 남으면 마지막에 추가 | 개발자 결정 |
 | Won't (이번 MVP) | Reverse Mirror | 정반대 성향 아바타와 대화. 개발자가 정한 MVP 흐름에 포함되지 않음 | 개발자 확인 필요 |
 

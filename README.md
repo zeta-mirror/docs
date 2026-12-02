@@ -42,6 +42,7 @@ docs/
 │   ├── llm-decision.md               # #17
 │   ├── message-contract.md           # #18
 │   ├── data-model.md                 # #18
+│   ├── elaboration-review.md         # #20
 │   └── diagrams/
 │       └── design-sequence.drawio    # #19 (UC-01 담기·분석, UC-03)
 ├── 03-construction/

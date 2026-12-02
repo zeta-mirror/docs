@@ -58,6 +58,6 @@ Shared Memory의 내용과 확정 문서가 다르면 확정 문서를 따른다
 | 도구 | 상태 | 비고 |
 | --- | --- | --- |
 | Shared Memory MCP | Claude Code 연결 확인, Codex 설정 등록 확인 | Codex 세션에서 읽기·쓰기는 미검증 |
-| Trail-Code | CLI 설치됨, Codex MCP 설정 등록 | 이 저장소에서 `trail init` 미실행 |
+| Trail-Code | CLI 0.29.0, 이 저장소 `trail init` 완료 (Claude Code 훅, AGENTS.md 섹션), Codex MCP 설정 등록 | 문서 저장소라 코드 그래프는 비어 있음. Codex 세션에서 사용은 미검증 |
 | Git Worktree | git 2.50.1 지원 | 실제 병렬 작업에서 미사용 |
 | Orca | 미설치 (실행 바이너리 없음) | 도입 여부는 #7에서 결정 |

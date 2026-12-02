@@ -32,6 +32,7 @@ type Result<T> = { ok: true; data: T } | { ok: false; error: { code: ErrorCode; 
 | `analysis/latest` | — | `AnalysisResult \| null` | 결과 다시 보기 | UC-01 9 |
 | `avatar/get` | — | `AvatarState \| null` | `openAvatarEditor()` | UC-02 1~2 |
 | `avatar/save` | `{ profile }` | `AvatarState` | `saveAvatar()` | UC-02 4~5 |
+| `avatar/setImage` | `{ image \| null }` | `AvatarState` | 프로필 사진 설정·해제 (브라우저에만 저장, LLM 미전송) | UC-02 |
 | `mirror/start` | — | `MirrorSession` | `startMirrorChat()` | UC-03 1~3 |
 | `mirror/send` | `{ text, retry? }` | `MirrorTurn` | `sendMessage(text)`, `retrySend()` | UC-03 4~7, 5a |
 | `data/list` | — | `StoredDataSummary` | `listStoredData()` | UC-04 |
@@ -40,7 +41,8 @@ type Result<T> = { ok: true; data: T } | { ok: false; error: { code: ErrorCode; 
 | `settings/saveApiKey` | `{ provider, apiKey }` | `SettingsView` | `saveApiKey(key)` | UC-06 |
 | `settings/deleteApiKey` | — | `SettingsView` | 키 삭제 | UC-06 |
 | `house/get` | — | `HouseState \| null` | My House 보기 | UC-05 |
-| `house/save` | `{ slots }` | `HouseState` | 아이템 놓기·빼기 | UC-05 |
+| `house/save` | `{ objects, avatar }` | `HouseState` | 가구·추억 소품·캐릭터 옮기기, 놓기, 치우기 | UC-05 |
+| `house/reset` | `{ theme }` | `HouseState` | 테마 기본 배치로 다시 꾸미기 (AI 추천 배치로 되돌리기 포함) | UC-05 |
 
 UI에서만 처리하고 메시지가 없는 오퍼레이션:
 

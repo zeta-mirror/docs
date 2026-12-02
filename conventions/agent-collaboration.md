@@ -20,6 +20,7 @@ Claude Code와 Codex가 ZETA MIRROR 저장소(docs, chrome-extension)에서 함�
 - 리뷰는 Human이 한다. 이 기간의 PR은 `AI Agent Contribution`에 "Codex 사후 리뷰 대상"으로 표시한다.
 - 12/05 Codex 투입 후 표시된 PR을 리뷰하고, 발견 사항은 새 Issue로 등록한다.
 - 이 기간의 작업은 교차 리뷰를 거쳤다고 기록하지 않는다.
+- **병합 예외 (2026-12-03 개발자 지시):** 이 기간에는 개발자의 지시로 Claude Code가 PR을 Squash Merge한다. 병합 후 PR 링크와 변경 요약을 개발자에게 보고한다. 12/05 Codex 투입 후에는 2장 원칙(병합은 Human만)으로 돌아간다.
 
 ## 2. 역할
 

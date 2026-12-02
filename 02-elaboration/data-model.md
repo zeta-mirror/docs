@@ -1,7 +1,7 @@
 # 데이터 모델과 저장 방식
 
 - Issue: #18
-- 상태: 확정 (단, 3장 ZBTI 유형 체계는 **초안, 개발자 확인 필요**)
+- 상태: 확정 (3장 ZBTI 유형 체계는 2026-12-03 개발자 확인)
 - 코드: `zeta-mirror/chrome-extension` → `lib/contract/model.ts`
 - 관련: [메시지 계약](message-contract.md), [LLM 결정](llm-decision.md), [채팅 읽기 PoC](chat-reader-poc.md), 개념 아키텍처 Q5
 
@@ -91,7 +91,7 @@ MVP는 분석 결과, 아바타, Mirror Chat을 **최신 1개씩** 유지한다.
 | `apiKey` | string? | 사용자 키. UI에는 앞 4자리만 보여주는 `SettingsView.maskedKey`로만 나간다 |
 | `consent` | `{ provider, givenAt } \| null` | 동의 기록. 제공자가 바뀌면 다시 동의를 받는다 |
 
-## 3. ZBTI 유형 체계 (초안, 개발자 확인 필요)
+## 3. ZBTI 유형 체계 (2026-12-03 개발자 확정)
 
 ZBTI는 심리 진단이 아니라 **제타에서 이야기를 만들어 가는 방식**을 4개 축으로 나눈 플레이 성향이다. 축마다 두 성향 중 하나를 고르고, 4글자 코드(16유형)로 표시한다.
 
@@ -111,7 +111,7 @@ ZBTI는 심리 진단이 아니라 **제타에서 이야기를 만들어 가는 
 | `summary` | string | 2~3문장 설명 |
 | `axes` | `{ axis, pole, score(0~100), reason }[]` | 축 4개 각각의 기울기와 이유 |
 
-축 이름·글자·별칭 규칙은 개발자가 정한다. 확정 전까지 코드는 축 개수와 글자를 상수로 두어 바꾸기 쉽게 한다.
+코드는 축 개수와 글자를 상수(`ZBTI_AXES`)로 두어 이후 조정을 쉽게 한다.
 
 ## 4. 분량과 정리 규칙
 

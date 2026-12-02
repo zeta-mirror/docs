@@ -90,5 +90,5 @@ Notion 설계안의 기술 후보: Side Panel UI는 React / TypeScript, 확장 �
 | Q2 | ~~My Avatar 형태~~ → 텍스트 프로필 ([LLM 결정](../02-elaboration/llm-decision.md)) | 해결 |
 | Q3 | ~~제타 화면에서 두 모드의 채팅을 읽을 수 있는지~~ → 일반 채팅 가능, 비주얼 노벨 부분 가능. 담기 방식으로 결정 ([PoC](../02-elaboration/chat-reader-poc.md)) | 해결 |
 | Q4 | ~~채팅 분량 상한~~ → 60,000자 (약 3.5만 토큰, 실측 비율) ([LLM 결정](../02-elaboration/llm-decision.md)) | 해결 |
-| Q5 | 저장소 세부 (어떤 데이터를 어떤 브라우저 저장소에 둘지, API 키 보관 방식) | Local Storage 구현 |
+| Q5 | ~~저장소 세부~~ → 전부 `chrome.storage.local`, API 키 보호 방식 기록 ([데이터 모델](../02-elaboration/data-model.md) 1장) | 해결 |
 | Q6 | 이용약관: 명시적 금지 없음, 자동화·제3자 콘텐츠 조항 위험 → 수동 수집과 전송 최소화로 대응 ([PoC](../02-elaboration/chat-reader-poc.md) 3장) | 위험 수용 |

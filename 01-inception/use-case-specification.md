@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | 사용자 | Primary | 제타 웹에서 확장 프로그램 사이드 패널을 여는 사람 |
 | 제타 웹 페이지 | Supporting (외부 시스템) | 사용자가 보고 있는 채팅 화면. 확장 프로그램은 화면에 보이는 내용만 읽는다 |
-| LLM API | Supporting (외부 시스템) | ZBTI 분석, 아바타 생성, Mirror Chat 응답을 만든다. 제공자 미결정 |
+| LLM API | Supporting (외부 시스템) | ZBTI 분석, 아바타 생성, Mirror Chat 응답을 만든다. 기본 Gemini, 대안 Claude ([LLM 결정](../02-elaboration/llm-decision.md)) |
 
 ## 2. Use Case 목록
 

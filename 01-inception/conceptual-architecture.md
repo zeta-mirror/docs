@@ -27,7 +27,7 @@ D1에 따라 Use Case에 UC-06 API 키 설정하기를 추가했고, D2에 따�
 | Message Router | Service Worker | UI와 Content Script 사이 메시지를 중계하고 해당 도메인 기능을 부른다 | `area:core` |
 | Core Domain | Service Worker | ZBTI Analyzer, Avatar Generator, Mirror Chat Engine. 프롬프트를 만들고 LLM 응답의 형식을 검사한다 | `area:core` |
 | Consent Gate | Service Worker | 동의 기록이 없으면 외부 전송을 막는다 | `area:core` |
-| LLM Gateway | Service Worker | 사용자 API 키로 LLM API를 호출한다. 외부로 나가는 유일한 출구 | `area:core` |
+| LLM Gateway | Service Worker | 사용자 API 키로 LLM API를 호출한다. 제공자 어댑터(`gemini`, `claude`, `mock`)를 둔다. 외부로 나가는 유일한 출구 | `area:core` |
 | Local Storage | 사용자 브라우저 | ZBTI 결과, 아바타, 대화 기록, 설정(API 키, 동의 기록) 저장 | `area:core` |
 
 Notion 설계안의 기술 후보: Side Panel UI는 React / TypeScript, 확장 프로그램 구성은 WXT / Manifest V3, 저장은 IndexedDB, 응답 검사는 Zod. 확정은 Elaboration PoC 후 한다.
@@ -86,9 +86,9 @@ Notion 설계안의 기술 후보: Side Panel UI는 React / TypeScript, 확장 �
 
 | # | 항목 | 영향 |
 | --- | --- | --- |
-| Q1 | ~~LLM 제공자와 모델~~ → Claude `claude-opus-5-5` ([LLM 결정](../02-elaboration/llm-decision.md)) | 해결 |
+| Q1 | ~~LLM 제공자와 모델~~ → Gemini `gemini-2.5-flash` 기본, Claude 대안 ([LLM 결정](../02-elaboration/llm-decision.md)) | 해결 |
 | Q2 | ~~My Avatar 형태~~ → 텍스트 프로필 ([LLM 결정](../02-elaboration/llm-decision.md)) | 해결 |
 | Q3 | ~~제타 화면에서 두 모드의 채팅을 읽을 수 있는지~~ → 일반 채팅 가능, 비주얼 노벨 부분 가능. 담기 방식으로 결정 ([PoC](../02-elaboration/chat-reader-poc.md)) | 해결 |
-| Q4 | ~~채팅 분량 상한~~ → 60,000자 잠정, 실측 후 조정 ([LLM 결정](../02-elaboration/llm-decision.md)) | 잠정 |
+| Q4 | ~~채팅 분량 상한~~ → 60,000자 (약 3.5만 토큰, 실측 비율) ([LLM 결정](../02-elaboration/llm-decision.md)) | 해결 |
 | Q5 | 저장소 세부 (어떤 데이터를 어떤 브라우저 저장소에 둘지, API 키 보관 방식) | Local Storage 구현 |
 | Q6 | 이용약관: 명시적 금지 없음, 자동화·제3자 콘텐츠 조항 위험 → 수동 수집과 전송 최소화로 대응 ([PoC](../02-elaboration/chat-reader-poc.md) 3장) | 위험 수용 |

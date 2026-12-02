@@ -23,7 +23,7 @@ D1에 따라 Use Case에 UC-06 API 키 설정하기를 추가했고, D2에 따�
 | 구성요소 | 위치 | 책임 | Area |
 | --- | --- | --- | --- |
 | Side Panel UI | 확장 프로그램 사이드 패널 | 모든 화면(ZBTI 탭, 채팅 선택, 동의, 결과, 아바타 편집, Mirror Chat, 설정). 사용자 입력을 시스템 오퍼레이션 메시지로 보낸다 | `area:frontend` |
-| Content Script: Chat Reader | 제타 웹 페이지 안 | 화면에 보이는 채팅 목록과 선택한 채팅 내용을 읽어 돌려준다. 비주얼 노벨·일반 채팅 구분 | `area:core` |
+| Content Script: Chat Reader | 제타 채팅 iframe 안 (`frame.pingpong.ai`, `labs.zeta-ai.io`) | 담기 중인 채팅에서 화면에 나타난 메시지를 모아 보낸다. 화자 종류·캐릭터 이름 구분, 비주얼 노벨·일반 채팅 구분. 스크롤·클릭을 스스로 하지 않는다 | `area:core` |
 | Message Router | Service Worker | UI와 Content Script 사이 메시지를 중계하고 해당 도메인 기능을 부른다 | `area:core` |
 | Core Domain | Service Worker | ZBTI Analyzer, Avatar Generator, Mirror Chat Engine. 프롬프트를 만들고 LLM 응답의 형식을 검사한다 | `area:core` |
 | Consent Gate | Service Worker | 동의 기록이 없으면 외부 전송을 막는다 | `area:core` |
@@ -36,9 +36,10 @@ Notion 설계안의 기술 후보: Side Panel UI는 React / TypeScript, 확장 �
 
 | 오퍼레이션 | 담당 구성요소 (처리 순서) |
 | --- | --- |
-| `openZbtiTab()` | UI → Router → Chat Reader |
-| `selectChat(chatId)` | UI (선택 상태만 관리) |
-| `requestAnalysis()` | UI → Router → Chat Reader → UI (전송 범위 미리보기) |
+| `openZbtiTab()` | UI → Router → Local Storage (담긴 채팅 목록) |
+| `addCurrentChat()` | UI → Router → Chat Reader(제타 채팅 iframe 안, 화면에 나타난 메시지 수집) → Router → Local Storage |
+| `removeChat(chatId)` | UI → Router → Local Storage |
+| `requestAnalysis()` | UI → Router → Local Storage(담긴 채팅) → UI (전송 범위 미리보기) |
 | `giveConsent()` | UI → Router → Consent Gate → Local Storage |
 | `declineConsent()` | UI (전송 없이 이전 화면) |
 | (분석 요청 처리) | Router → Core Domain(ZBTI Analyzer, Avatar Generator) → Consent Gate → LLM Gateway → Core Domain(형식 검사) → Local Storage |
@@ -87,7 +88,7 @@ Notion 설계안의 기술 후보: Side Panel UI는 React / TypeScript, 확장 �
 | --- | --- | --- |
 | Q1 | LLM 제공자와 모델 | 입력 한도, 비용, 응답 형식 검사 방식 |
 | Q2 | My Avatar 형태 (텍스트 프로필만 / 이미지 생성 포함) | 이미지 생성 시 비용·시간 증가, 별도 API 필요 가능성 |
-| Q3 | 제타 화면에서 두 모드(비주얼 노벨, 일반 채팅)의 채팅을 읽을 수 있는지와 그 방법 | Chat Reader 구현 가능 여부 |
+| Q3 | ~~제타 화면에서 두 모드의 채팅을 읽을 수 있는지~~ → 일반 채팅 가능, 비주얼 노벨 부분 가능. 담기 방식으로 결정 ([PoC](../02-elaboration/chat-reader-poc.md)) | 해결 |
 | Q4 | 선택 가능한 채팅 분량 상한 | Q1의 입력 한도에 따라 결정 |
 | Q5 | 저장소 세부 (어떤 데이터를 어떤 브라우저 저장소에 둘지, API 키 보관 방식) | Local Storage 구현 |
-| Q6 | 제타 이용약관상 화면 데이터 활용 가능 여부 | 기능 자체의 성립 여부 |
+| Q6 | 이용약관: 명시적 금지 없음, 자동화·제3자 콘텐츠 조항 위험 → 수동 수집과 전송 최소화로 대응 ([PoC](../02-elaboration/chat-reader-poc.md) 3장) | 위험 수용 |

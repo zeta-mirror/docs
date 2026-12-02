@@ -9,12 +9,12 @@
 
 | 데이터 | 저장소 | 이유 |
 | --- | --- | --- |
-| 담긴 채팅, 분석 결과, 아바타, Mirror Chat 기록 | `chrome.storage.local` | 상한 6만 자라 용량이 작다. IndexedDB보다 구현이 단순하다 |
+| 담긴 채팅, 분석 결과, 아바타, Mirror Chat 기록, My House | `chrome.storage.local` | 상한 6만 자라 용량이 작다. IndexedDB보다 구현이 단순하다 |
 | 설정: 제공자, API 키, 동의 기록 | `chrome.storage.local` | 브라우저를 다시 켜도 유지해야 한다 |
 
 - 별도 서버나 클라우드 동기화(`storage.sync`)는 쓰지 않는다.
 - **API 키 보호:** `storage.local`은 확장 프로그램의 content script도 기술적으로 읽을 수 있다. 우리 content script는 설정 모듈을 가져오지 않고 키를 요청하는 메시지도 없다. 제타 페이지의 스크립트는 content script의 격리된 환경과 확장 프로그램 저장소에 접근할 수 없다. Construction에서 `storage.local`의 접근 수준을 신뢰 컨텍스트로 제한할 수 있는지 확인하고, 가능하면 적용한다.
-- 저장 키 이름은 `zm:` 접두사를 붙인다 (`zm:chats`, `zm:analysis`, `zm:avatar`, `zm:mirror`, `zm:settings`).
+- 저장 키 이름은 `zm:` 접두사를 붙인다 (`zm:chats`, `zm:analysis`, `zm:avatar`, `zm:mirror`, `zm:house`, `zm:settings`).
 
 ## 2. 엔터티
 
@@ -91,6 +91,22 @@ MVP는 분석 결과, 아바타, Mirror Chat을 **최신 1개씩** 유지한다.
 | `apiKey` | string? | 사용자 키. UI에는 앞 4자리만 보여주는 `SettingsView.maskedKey`로만 나간다 |
 | `consent` | `{ provider, givenAt } \| null` | 동의 기록. 제공자가 바뀌면 다시 동의를 받는다 |
 
+### 2.7 HouseState / MemoryItem (My House, docs#31)
+
+`HouseState = { items: MemoryItem[]; slots: (string | null)[]; updatedAt }`
+
+- `slots`는 3×3 방의 9칸이며, 각 칸에 놓인 아이템 `id` 또는 빈 칸(`null`)이다. 가운데 칸(인덱스 4)은 아바타 자리라 항상 `null`이다.
+- 새로 분석하면 `items`를 교체하고, 아이템을 가운데를 뺀 빈 칸에 차례로 놓는다.
+
+| MemoryItem 필드 | 타입 | 제한 | 설명 |
+| --- | --- | --- | --- |
+| `id` | string | | 로컬 ID |
+| `emoji` | string | 이모지 1개 | 아이템 그림 |
+| `name` | string | 20자 | 아이템 이름 (예: "자정의 비밀 서가") |
+| `description` | string | 80자 | 이 장면이 왜 기억에 남는지 |
+| `chatId`, `messageKey` | string | | 출처 |
+| `quote` | string | 80자 | 그 장면의 원문 인용. 입력에 실제로 있는 문장만 (사용자 메시지·맥락 줄 모두 가능) |
+
 ## 3. ZBTI 유형 체계 (2026-12-03 개발자 확정)
 
 ZBTI는 심리 진단이 아니라 **제타에서 이야기를 만들어 가는 방식**을 4개 축으로 나눈 플레이 성향이다. 축마다 두 성향 중 하나를 고르고, 4글자 코드(16유형)로 표시한다.
@@ -129,6 +145,7 @@ ZBTI는 심리 진단이 아니라 **제타에서 이야기를 만들어 가는 
 | `roomId`, iframe 주소, 제타 계정 정보 | 아니오 | |
 | 아바타 프로필 (Mirror Chat) | 예 | 전문 |
 | Mirror Chat 기록 | 예 | 최근 20턴 |
+| 추억 아이템 | 추가 전송 없음 | 기존 분석 요청의 응답에 함께 받는다 |
 
 - 근거(`evidence.quote`)는 사용자 메시지에서만 인용한다.
 - `analysis/preview`는 보낼 채팅 수, 글자 수, 위 규칙 요약, 제공자 이름을 보여준다 (UC-I2).

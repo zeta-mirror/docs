@@ -15,7 +15,7 @@ type Result<T> = { ok: true; data: T } | { ok: false; error: { code: ErrorCode; 
 ```
 
 - `message`는 사용자에게 그대로 보여줄 수 있는 한국어 문장이다. API 키, 채팅 원문, iframe 주소를 넣지 않는다.
-- 요청 이름은 `영역/동작` 형식이다. 영역: `chats`, `analysis`, `consent`, `avatar`, `mirror`, `data`, `settings`, `reader`.
+- 요청 이름은 `영역/동작` 형식이다. 영역: `chats`, `analysis`, `consent`, `avatar`, `mirror`, `house`, `data`, `settings`, `reader`.
 
 ## 2. UI → background 요청
 
@@ -39,6 +39,8 @@ type Result<T> = { ok: true; data: T } | { ok: false; error: { code: ErrorCode; 
 | `settings/get` | — | `SettingsView` | 설정 화면 표시 | UC-06 |
 | `settings/saveApiKey` | `{ provider, apiKey }` | `SettingsView` | `saveApiKey(key)` | UC-06 |
 | `settings/deleteApiKey` | — | `SettingsView` | 키 삭제 | UC-06 |
+| `house/get` | — | `HouseState \| null` | My House 보기 | UC-05 |
+| `house/save` | `{ slots }` | `HouseState` | 아이템 놓기·빼기 | UC-05 |
 
 UI에서만 처리하고 메시지가 없는 오퍼레이션:
 

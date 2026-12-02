@@ -210,4 +210,25 @@ Must 기능이 모두 끝난 뒤 시간이 남으면 구현한다. 사용자가 
 
 ## 7. 시스템 오퍼레이션
 
-#5 System Sequence Diagram에서 추가한다.
+#5 System Sequence Diagram([`diagrams/system-sequence.drawio`](diagrams/system-sequence.drawio), 페이지: UC-01, UC-02, UC-03)에서 도출한 사용자 → 시스템 이벤트다. 시스템 내부 구현은 정하지 않는다. Elaboration의 Operation Contract와 Design Sequence Diagram 입력으로 쓴다.
+
+| 오퍼레이션 | UC 단계 | 사후 조건 (Operation Contract 후보) | 외부 시스템 |
+| --- | --- | --- | --- |
+| `openZbtiTab()` | UC-01 1~2 | 화면에서 읽은 채팅 목록이 표시된다 | 제타 웹 페이지 |
+| `selectChat(chatId)` | UC-01 3 | 선택 목록에 채팅이 추가되거나 빠진다. 1개 이상이면 분석 시작이 가능하다 | — |
+| `requestAnalysis()` | UC-01 4~5 | 선택한 채팅 내용을 읽고, 외부 전송 범위 미리보기가 표시된다 | 제타 웹 페이지 |
+| `giveConsent()` | UC-01 5, UC-03 2 | 동의가 기록된다. UC-01에서는 분석 요청이 시작된다 | — |
+| `declineConsent()` | UC-01 5a, UC-03 2a | 외부 전송 없이 이전 화면으로 돌아간다 | — |
+| (분석 요청 처리) | UC-01 6~8 | ZBTI 결과, 분석 근거, My Avatar가 생성·저장된다 | LLM API |
+| `retryAnalysis()` | UC-01 6a | 같은 선택으로 분석 요청이 다시 시작된다 | LLM API |
+| `openAvatarEditor()` | UC-02 1~2 | 현재 아바타 항목이 편집 상태로 표시된다 | — |
+| `updateAvatarField(field, value)` | UC-02 3 | 편집 중인 값이 바뀐다 (아직 저장 안 됨) | — |
+| `resetAvatarField(field)` | UC-02 3a | 해당 항목이 생성 당시 값으로 돌아간다 | — |
+| `saveAvatar()` | UC-02 4~6 | 검사를 통과하면 아바타가 저장되고, 아니면 오류 항목이 표시된다 | — |
+| `startMirrorChat()` | UC-03 1~3 | 동의 기록이 있으면 대화 화면이 열린다 | — |
+| `sendMessage(text)` | UC-03 4~7 | 메시지와 아바타 응답이 대화 기록에 저장된다 | LLM API |
+| `retrySend()` | UC-03 5a | 마지막 메시지에 대한 응답 요청이 다시 시작된다 | LLM API |
+| `listStoredData()` | UC-04 | 저장된 결과, 아바타, 대화 기록 목록이 표시된다 | — |
+| `deleteData(target)` | UC-04 | 확인 후 대상 데이터가 로컬 저장소에서 지워진다 | — |
+
+UC-04는 외부 시스템과 주고받는 메시지가 없어 SSD를 그리지 않았다. 오퍼레이션 이름은 설계 단계의 식별자이며, 실제 코드의 함수 이름은 Elaboration에서 정한다.

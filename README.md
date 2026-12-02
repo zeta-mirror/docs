@@ -41,7 +41,9 @@ docs/
 │   ├── chat-reader-poc.md            # chrome-extension#3
 │   ├── llm-decision.md               # #17
 │   ├── message-contract.md           # #18
-│   └── data-model.md                 # #18
+│   ├── data-model.md                 # #18
+│   └── diagrams/
+│       └── design-sequence.drawio    # #19 (UC-01 담기·분석, UC-03)
 ├── 03-construction/
 ├── 04-transition/
 └── conventions/

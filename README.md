@@ -9,14 +9,15 @@
 | 바로가기 | |
 | --- | --- |
 | 결과물 (설치·실행 README) | [zeta-mirror/chrome-extension](https://github.com/zeta-mirror/chrome-extension) |
-| 설치 파일 | [Release v1.0.0](https://github.com/zeta-mirror/chrome-extension/releases/latest) |
+| 설치 파일 | [최신 Release](https://github.com/zeta-mirror/chrome-extension/releases/latest) |
+| 통합 테스트 보고서 | [04-transition/test-report.md](04-transition/test-report.md) |
 | 결과물 설명서 초안 | [04-transition/result-description-draft.md](04-transition/result-description-draft.md) |
 | 작업 관리 | [GitHub Project](https://github.com/orgs/zeta-mirror/projects/1) |
 
 ## 한눈에 보기
 
 ```text
-채팅 담기 → 외부 전송 동의 → ZBTI 분석·근거 → My Avatar 다듬기 → Mirror Chat
+채팅 담기 → 외부 전송 동의 → ZBTI 분석·근거 → My Avatar 다듬기 → Mirror Chat · My House
 ```
 
 - **문제:** 제타 사용자는 캐릭터와 대화하고 대사를 직접 고치며 시나리오를 만드는 "공동 작가"지만, 그 과정에서 드러나는 자신의 플레이 성향을 돌아볼 방법이 없다.
@@ -30,7 +31,7 @@
 | **Inception** | 12/02 | [Business Modeling](01-inception/business-modeling.md) · [Vision & Scope](01-inception/vision-and-scope.md) · [Use Case 명세](01-inception/use-case-specification.md) · [Use Case Diagram](01-inception/diagrams/use-case.drawio) · [System Sequence](01-inception/diagrams/system-sequence.drawio) · [개념 아키텍처](01-inception/conceptual-architecture.md) ([다이어그램](01-inception/diagrams/conceptual-architecture.drawio)) · [AI Agent Orchestration](01-inception/diagrams/ai-orchestration.drawio) |
 | **Elaboration** | 12/03 | [채팅 읽기 PoC](02-elaboration/chat-reader-poc.md) · [LLM 결정](02-elaboration/llm-decision.md) · [메시지 계약](02-elaboration/message-contract.md) · [데이터 모델](02-elaboration/data-model.md) · [Design Sequence](02-elaboration/diagrams/design-sequence.drawio) · [Elaboration 검토](02-elaboration/elaboration-review.md) |
 | **Construction** | 12/03~05 | [chrome-extension PR 기록](https://github.com/zeta-mirror/chrome-extension/pulls?q=is%3Apr+is%3Amerged) (Issue #10~#18) |
-| **Transition** | 12/05 | [결과물 설명서 초안](04-transition/result-description-draft.md) · [Release v1.0.0](https://github.com/zeta-mirror/chrome-extension/releases/tag/v1.0.0) |
+| **Transition** | 12/03~05 | [통합 테스트 보고서](04-transition/test-report.md) · [결과물 설명서 초안](04-transition/result-description-draft.md) · [Releases](https://github.com/zeta-mirror/chrome-extension/releases) |
 
 다이어그램(`.drawio`)은 [diagrams.net](https://app.diagrams.net)에서 열어 편집할 수 있습니다.
 
@@ -56,6 +57,8 @@
 | API 결제 문제 | 제공자 교체 구조 덕분에 Gemini로 전환, 실측으로 모델 선정 |
 | 테스트는 통과, 실제 크롬에서만 빈 화면 | 오류 화면을 먼저 넣어 원인(최신 Chrome `scrollIntoView`의 Promise 반환) 확인 후 수정·재발 방지 테스트 |
 | 브라우저 자동화로 확장 프로그램 페이지를 열 수 없음 | 개발 빌드에만 들어가는 시험 통로로 실제 화면 검증 |
+| AI가 축 점수 방향을 다르게 해석 | 고른 쪽 정도만 받고 위치는 코드가 계산 |
+| 무료 API는 이미지 생성 불가 | ZBTI 규칙으로 그리는 캐릭터 얼굴 + 사진 업로드 |
 
 자세한 과정은 [결과물 설명서 초안](04-transition/result-description-draft.md) 5장에 있습니다.
 
@@ -77,6 +80,6 @@ docs/
 ├── 02-elaboration/                    # 채팅 읽기 PoC, LLM 결정, 메시지 계약, 데이터 모델, 검토
 │   └── diagrams/                      # design-sequence (.drawio)
 ├── 03-construction/
-├── 04-transition/                     # 결과물 설명서 초안, 테스트 보고서
+├── 04-transition/                     # 통합 테스트 보고서, 결과물 설명서 초안
 └── conventions/                       # Git 워크플로, 에이전트 협업 규칙
 ```
